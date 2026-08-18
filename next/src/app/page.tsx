@@ -1,525 +1,408 @@
 "use client";
 
-import Script from "next/script";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  breatheOpacity,
-  fadeScale,
-  fadeUp,
-  staggerContainer,
-} from "../lib/motion";
 
-export default function Home() {
-  const reduceMotion = Boolean(useReducedMotion());
-  const heroStagger = staggerContainer(reduceMotion, 0.1);
-  const heroItem = fadeUp(reduceMotion, 6, 0.7);
-  const sectionItem = fadeUp(reduceMotion, 8, 0.7);
-  const profileItem = fadeScale(reduceMotion, 0.98, 0.7);
+import { SentimentField } from "@/components/sentiment-field";
+import {
+  Reveal,
+  SectionHead,
+  SignalTag,
+  TickRule,
+} from "@/components/primitives";
+import { signalBorder, signalText } from "@/lib/signal";
+import {
+  ACHIEVEMENTS,
+  EDUCATION,
+  LEGEND,
+  PROFILE,
+  PROJECTS,
+  ROLES,
+  SKILLS,
+} from "@/lib/content";
+
+/* The tape: the handful of numbers worth stating flatly, in the mono face that
+   carries every figure on the site. */
+const TAPE = [
+  { k: "Degree", v: "BTech CSE" },
+  { k: "CGPA", v: EDUCATION.cgpa },
+  { k: "Internships", v: "3" },
+  { k: "IMC Prosperity 4", v: "Top 15%" },
+  { k: "Base", v: "Bangalore" },
+];
+
+function Hero() {
+  const reduce = useReducedMotion();
 
   return (
-    <>
-      {/* Preloader (unchanged structure, required by existing JS) */}
-      <div id="preloader">
-        <div className="preloader-content">
-          <div className="cyber-loader">
-            <div className="cyber-circle"></div>
-            <div className="cyber-circle"></div>
-            <div className="cyber-circle"></div>
-          </div>
-          <h2 className="neon-text glitch" data-text="INITIALIZING">
-            INITIALIZING
-          </h2>
-          <div className="loading-bar">
-            <div className="loading-progress"></div>
-          </div>
-          <p className="loading-text">Loading Experience...</p>
-        </div>
+    <section className="relative isolate overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <SentimentField className="size-full" intensity={0.9} />
+        {/* Keeps headline contrast well clear of the field beneath it. */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_5%,var(--color-void)_78%)]" />
       </div>
 
-      {/* Navigation (no visual changes; existing CSS handles hover/active transitions) */}
-      <nav className="navbar" id="navbar">
-        <div className="nav-container">
-          <a href="/" className="zen-logo">
-            <img
-              src="/assets/images/logo.png"
-              alt="Dhruv Menon Logo"
-              className="zen-logo-img"
-            />
-          </a>
+      <div className="shell flex min-h-[92svh] flex-col justify-center pb-20 pt-32">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          className="annot flex flex-wrap items-center gap-x-4 gap-y-2"
+        >
+          <span className="flex items-center gap-2 text-edge">
+            <span aria-hidden className="size-1.5 rounded-full bg-edge" />
+            Open to opportunities
+          </span>
+          <span aria-hidden className="text-seam">/</span>
+          <span>{PROFILE.location}</span>
+          <span aria-hidden className="text-seam">/</span>
+          <span>PES University · Final year</span>
+        </motion.p>
 
-          <ul className="nav-menu" id="navMenu">
-            <li className="nav-item">
-              <a href="/" className="nav-link active">
-                Home
-              </a>
-            </li>
-            <li className="nav-item">
-              <a href="/about" className="nav-link">
-                About
-              </a>
-            </li>
-            <li className="nav-item">
-              <a href="/projects" className="nav-link">
-                Projects
-              </a>
-            </li>
-            <li className="nav-item">
-              <a href="/contact" className="nav-link">
-                Contact
-              </a>
-            </li>
-            <li className="nav-item">
-              <a
-                href="/assets/resume.pdf"
-                className="nav-link"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Resume
-              </a>
-            </li>
-          </ul>
-
-          <div className="nav-right">
-            <button
-              className="theme-toggle"
-              id="themeToggle"
-              aria-label="Toggle theme"
+        <h1 className="mt-8">
+          <span className="sr-only">{PROFILE.name}</span>
+          {["Dhruv", "Menon"].map((word, i) => (
+            <motion.span
+              key={word}
+              aria-hidden
+              className="d-xl block text-chalk"
+              initial={{ opacity: 0, y: reduce ? 0 : 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.9,
+                delay: reduce ? 0 : 0.1 + i * 0.09,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-              <i className="fas fa-sun sun-icon"></i>
-              <i className="fas fa-moon moon-icon"></i>
-            </button>
+              {word}
+            </motion.span>
+          ))}
+        </h1>
 
-            <div className="hamburger" id="hamburger">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section className="hero" id="home">
-        <div className="hero-bg-effects">
-          <div className="cyber-grid"></div>
-          <div className="glow-orb glow-orb-1"></div>
-          <div className="glow-orb glow-orb-2"></div>
-          <div className="glow-orb glow-orb-3"></div>
-        </div>
-
-        <div className="container hero-container">
-          <motion.div
-            className="hero-content"
-            variants={heroStagger}
-            initial="hidden"
-            animate="visible"
-          >
-            {/* Gentle fade + stagger for hero text block */}
-            <motion.div variants={heroItem}>
-              <motion.div
-                className="hero-label"
-                variants={breatheOpacity(reduceMotion)}
-                initial="initial"
-                animate="animate"
-              >
-                <span className="status-dot"></span>
-                <span>Available for opportunities</span>
-              </motion.div>
-            </motion.div>
-
-            <motion.h1 className="hero-title" variants={heroItem}>
-              <span className="greeting">Hello, I&apos;m</span>
-              <span className="name zen-text">DHRUV MENON</span>
-            </motion.h1>
-
-            <motion.div className="hero-subtitle" variants={heroItem}>
-              <span className="zen-accent">
-                Computer Science &amp; Finance Engineer
-              </span>
-            </motion.div>
-
-            <motion.p className="hero-description" variants={heroItem}>
-              Quantitative Finance • Machine Learning • Algorithmic Trading
-              <br />
-              Building intelligent, data-driven financial systems
-            </motion.p>
-
-            <motion.div className="hero-buttons" variants={heroItem}>
-              {/* Subtle CTA lift + fade */}
-              <motion.a
+        <motion.div
+          initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: reduce ? 0 : 0.34, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-end"
+        >
+          <div>
+            <p className="max-w-xl text-lg leading-relaxed text-chalk sm:text-xl">
+              {PROFILE.thesis}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
                 href="/projects"
-                className="btn btn-primary zen-btn zen-btn-primary"
-                whileHover={{ opacity: 0.95, transition: { ease: "easeOut" } }}
+                className="btn btn-primary"
               >
-                <span>View My Work</span>
-                <i className="fas fa-arrow-right"></i>
-              </motion.a>
-              <motion.a
+                See the work
+              </Link>
+              <Link
                 href="/contact"
-                className="btn btn-secondary zen-btn zen-btn-primary"
-                whileHover={{ opacity: 0.95, transition: { ease: "easeOut" } }}
+                className="btn btn-ghost"
               >
-                <span>Get In Touch</span>
-                <i className="fas fa-paper-plane"></i>
-              </motion.a>
-            </motion.div>
+                Get in touch
+              </Link>
+            </div>
+          </div>
 
-            <motion.div className="hero-social" variants={heroItem}>
-              <a
-                href="https://github.com/KaikenK"
-                target="_blank"
-                rel="noreferrer"
-                className="social-icon"
-                aria-label="GitHub"
-              >
-                <i className="fab fa-github"></i>
-              </a>
-              <a
-                href="https://linkedin.com/in/dhruv-menon-"
-                target="_blank"
-                rel="noreferrer"
-                className="social-icon"
-                aria-label="LinkedIn"
-              >
-                <i className="fab fa-linkedin"></i>
-              </a>
-              <a href="tel:+918660856770" className="social-icon" aria-label="Phone">
-                <i className="fas fa-phone"></i>
-              </a>
-              <a
-                href="mailto:dhruvmenon2005@gmail.com"
-                className="social-icon"
-                aria-label="Email"
-              >
-                <i className="fas fa-envelope"></i>
-              </a>
-            </motion.div>
-          </motion.div>
+          {/* Reading of the field above: what the two lines actually are. */}
+          <dl className="panel grid grid-cols-3 divide-x divide-seam/60">
+            {(["price", "signal", "edge"] as const).map((key) => (
+              <div key={key} className="px-4 py-5">
+                <dt className={`annot ${signalText(key)}`}>{LEGEND[key].label}</dt>
+                <dd className="mt-2 text-xs leading-snug text-dim">{LEGEND[key].gloss}</dd>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
 
-          <motion.div
-            className="hero-visual"
-            variants={profileItem}
-            initial="hidden"
-            animate="visible"
-            whileHover={{ scale: reduceMotion ? 1 : 1.01 }}
-            transition={{ ease: "easeOut", duration: 0.6 }}
+function Tape() {
+  return (
+    <section aria-label="At a glance" className="border-y border-seam/60 bg-haze/50">
+      <div className="shell flex flex-wrap items-center gap-x-10 gap-y-4 py-5">
+        {TAPE.map((item) => (
+          <div key={item.k} className="flex items-baseline gap-2.5">
+            <span className="annot">{item.k}</span>
+            <span className="num text-sm text-chalk">{item.v}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section className="shell py-28" aria-labelledby="experience-heading">
+      <div id="experience-heading">
+        <SectionHead
+          eyebrow="Where I've worked"
+          title="Three rooms, one habit"
+          note="A security desk, a research lab, then a trading firm — each one about watching live systems and reacting to what they say."
+        />
+      </div>
+
+      <TickRule className="my-14" />
+
+      <ol className="space-y-px">
+        {ROLES.map((role, i) => (
+          <Reveal
+            key={role.company}
+            delay={i * 0.06}
+            as="li"
+            className={`group grid gap-6 border-l-2 bg-haze/30 p-6 transition-colors duration-300 hover:bg-haze/70 md:grid-cols-[15rem_1fr] md:p-8 ${signalBorder(
+              role.signal
+            )}`}
           >
-            {/* Subtle profile fade/scale for depth */}
-            <div className="zen-container">
-              <div className="zen-profile-photo">
-                <img src="/assets/images/profile.jpeg" alt="Dhruv Menon" />
-                <div className="zen-photo-border"></div>
+              <div>
+                <p className="num text-xs text-faint">
+                  {role.start} — {role.end}
+                </p>
+                <p className="annot mt-2">{role.place}</p>
+                <div className="mt-4">
+                  <SignalTag signal={role.signal} />
+                </div>
               </div>
 
-              <div className="zen-text-stack">
-                <span className="zen-subtitle">Building the Future</span>
+              <div>
+                <h3 className="d-sm text-chalk">{role.company}</h3>
+                <p className={`annot mt-2 ${signalText(role.signal)}`}>{role.title}</p>
+                <p className="mt-4 text-sm italic text-dim">{role.read}</p>
+
+                <ul className="mt-5 space-y-2.5">
+                  {role.points.map((point) => (
+                    <li
+                      key={point}
+                      className="text-sm leading-relaxed text-dim before:mr-3 before:text-faint before:content-['—']"
+                    >
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {role.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="annot border border-seam/70 px-2.5 py-1 text-dim"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
+  );
+}
 
-      <motion.section
-        className="zen-stats"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={sectionItem}
+function Work() {
+  return (
+    <section className="shell py-28" aria-labelledby="work-heading">
+      <div id="work-heading">
+        <SectionHead
+          eyebrow="Selected work"
+          title="Built and measured"
+          note="Every project here states what it achieved as a number, because that is the only part a reader can check."
+        />
+      </div>
+
+      <div className="mt-14 grid gap-px bg-seam/50 md:grid-cols-3">
+        {PROJECTS.map((project, i) => (
+          <Reveal key={project.name} delay={i * 0.07} className="bg-void">
+            <article className="flex h-full flex-col p-7">
+              <div className="flex items-start justify-between gap-4">
+                <SignalTag signal={project.signal} />
+                <span className="annot">
+                  {project.status === "ongoing" ? "Ongoing" : "Shipped"}
+                </span>
+              </div>
+
+              <h3 className="d-sm mt-6 text-chalk">{project.name}</h3>
+              <p className={`annot mt-2 ${signalText(project.signal)}`}>
+                {project.tagline}
+              </p>
+
+              <p className="mt-5 flex-1 text-sm leading-relaxed text-dim">
+                {project.blurb}
+              </p>
+
+              <dl className="mt-6 flex flex-wrap gap-x-7 gap-y-3 border-t border-seam/60 pt-5">
+                {project.metrics.map((metric) => (
+                  <div key={metric.label}>
+                    <dt className="sr-only">{metric.label}</dt>
+                    <dd>
+                      <span
+                        className={`num block text-xl ${signalText(project.signal)}`}
+                      >
+                        {metric.value}
+                      </span>
+                      <span className="annot">{metric.label}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              {project.href ? (
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="annot mt-6 inline-block py-2 text-chalk underline decoration-seam underline-offset-4 transition-colors hover:text-edge hover:decoration-edge"
+                >
+                  Source ↗
+                </a>
+              ) : null}
+            </article>
+          </Reveal>
+        ))}
+      </div>
+
+      <Reveal className="mt-10">
+        <Link
+          href="/projects"
+          className="btn btn-ghost"
+        >
+          All work in detail →
+        </Link>
+      </Reveal>
+    </section>
+  );
+}
+
+function Skills() {
+  // Doubled so the marquee can loop without a visible seam.
+  const belt = [...SKILLS.flatMap((g) => g.items), ...SKILLS.flatMap((g) => g.items)];
+
+  return (
+    <section className="py-28" aria-labelledby="skills-heading">
+      <div className="shell" id="skills-heading">
+        <SectionHead
+          eyebrow="What I work in"
+          title="Sorted by which signal it serves"
+          note="Most of this list is execution-side. That is an accurate picture of the work, not a modest one."
+        />
+      </div>
+
+      <div
+        aria-hidden
+        className="mt-14 flex overflow-hidden border-y border-seam/60 bg-haze/40 py-4"
       >
-        {/* Gentle in-view fade for scroll sections */}
-        <div className="container">
-          <div className="zen-stats-grid">
-            <div className="zen-stat">
-              <span className="zen-stat-number">3+</span>
-              <span className="zen-stat-label">Years Experience</span>
-            </div>
-            <div className="zen-divider"></div>
-            <div className="zen-stat">
-              <span className="zen-stat-number">6+</span>
-              <span className="zen-stat-label">Major Projects</span>
-            </div>
-            <div className="zen-divider"></div>
-            <div className="zen-stat">
-              <span className="zen-stat-number">8.87</span>
-              <span className="zen-stat-label">CGPA</span>
-            </div>
-            <div className="zen-divider"></div>
-            <div className="zen-stat">
-              <span className="zen-stat-number">PES</span>
-              <span className="zen-stat-label">University</span>
-            </div>
-          </div>
-        </div>
-      </motion.section>
+        <ul className="marquee-track flex shrink-0 items-center gap-8 pr-8">
+          {belt.map((item, i) => (
+            <li key={`${item}-${i}`} className="annot whitespace-nowrap">
+              {item}
+              <span className="ml-8 text-seam">·</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <motion.section
-        className="zen-experience"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={sectionItem}
-      >
-        <div className="container">
-          <div className="zen-section-header">
-            <span className="zen-label">EXPERIENCE</span>
-            <h2 className="zen-title">Work History</h2>
-          </div>
+      <div className="shell mt-14 grid gap-px bg-seam/50 sm:grid-cols-2 lg:grid-cols-3">
+        {SKILLS.map((group, i) => (
+          <Reveal key={group.title} delay={i * 0.05} className="bg-void">
+            <div className="h-full p-6">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className={`annot ${signalText(group.signal)}`}>{group.title}</h3>
+                <SignalTag signal={group.signal} />
+              </div>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="border border-seam/70 px-2.5 py-1.5 text-xs text-dim transition-colors hover:border-chalk/40 hover:text-chalk"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
 
-          <div className="zen-timeline">
-            <div className="zen-timeline-item">
-              <div className="zen-timeline-marker"></div>
-              <div className="zen-timeline-content">
-                <div className="zen-timeline-date">August 2025 - Present</div>
-                <h3 className="zen-timeline-title">Back-End Engineer Intern</h3>
-                <div className="zen-timeline-company">GoQuant</div>
-                <p className="zen-timeline-desc">
-                  Building scalable trading infrastructure and algorithmic
-                  systems. Working with modern tech stacks for high-frequency
-                  trading operations.
+function Achievements() {
+  return (
+    <section className="shell py-28" aria-labelledby="achievements-heading">
+      <div id="achievements-heading">
+        <SectionHead eyebrow="On the record" title="Two results worth stating" />
+      </div>
+
+      <div className="mt-14 grid gap-px bg-seam/50 md:grid-cols-2">
+        {ACHIEVEMENTS.map((item, i) => (
+          <Reveal key={item.title} delay={i * 0.08} className="bg-void">
+            <article className="flex h-full flex-col justify-between gap-8 p-8">
+              <div>
+                <h3 className="d-sm text-chalk">{item.title}</h3>
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-dim">
+                  {item.detail}
                 </p>
               </div>
-            </div>
-
-            <div className="zen-timeline-item">
-              <div className="zen-timeline-marker"></div>
-              <div className="zen-timeline-content">
-                <div className="zen-timeline-date">June 2025 - July 2025</div>
-                <h3 className="zen-timeline-title">Research Intern</h3>
-                <div className="zen-timeline-company">ISFCR Research Lab</div>
-                <p className="zen-timeline-desc">
-                  Conducting research in intrusion detection systems. Published
-                  work in advanced cybersecurity methodologies.
-                </p>
-              </div>
-            </div>
-
-            <div className="zen-timeline-item">
-              <div className="zen-timeline-marker"></div>
-              <div className="zen-timeline-content">
-                <div className="zen-timeline-date">July 2024 - August 2024</div>
-                <h3 className="zen-timeline-title">Security Operations Intern</h3>
-                <div className="zen-timeline-company">Tecplix</div>
-                <p className="zen-timeline-desc">
-                  Hands-on experience with Google Chronicle SIEM. Security
-                  monitoring and threat analysis.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
-      <motion.section
-        className="zen-skills"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={sectionItem}
-      >
-        <div className="container">
-          <div className="zen-section-header">
-            <span className="zen-label">EXPERTISE</span>
-            <h2 className="zen-title">Technical Skills</h2>
-          </div>
-
-          <div className="zen-skills-grid">
-            <div className="zen-skill-category">
-              <h3 className="zen-skill-category-title">Languages</h3>
-              <div className="zen-skill-tags">
-                <span className="zen-skill-tag">Python</span>
-                <span className="zen-skill-tag">JavaScript</span>
-                <span className="zen-skill-tag">C++</span>
-                <span className="zen-skill-tag">Rust</span>
-                <span className="zen-skill-tag">SQL</span>
-                <span className="zen-skill-tag">TypeScript</span>
-              </div>
-            </div>
-
-            <div className="zen-skill-category">
-              <h3 className="zen-skill-category-title">Frameworks</h3>
-              <div className="zen-skill-tags">
-                <span className="zen-skill-tag">FastAPI</span>
-                <span className="zen-skill-tag">React</span>
-                <span className="zen-skill-tag">Node.js</span>
-                <span className="zen-skill-tag">Flutter</span>
-                <span className="zen-skill-tag">Express</span>
-              </div>
-            </div>
-
-            <div className="zen-skill-category">
-              <h3 className="zen-skill-category-title">Tools &amp; Technologies</h3>
-              <div className="zen-skill-tags">
-                <span className="zen-skill-tag">Git</span>
-                <span className="zen-skill-tag">Docker</span>
-                <span className="zen-skill-tag">PostgreSQL</span>
-                <span className="zen-skill-tag">MongoDB</span>
-                <span className="zen-skill-tag">ChromaDB</span>
-                <span className="zen-skill-tag">Redis</span>
-              </div>
-            </div>
-
-            <div className="zen-skill-category">
-              <h3 className="zen-skill-category-title">Specializations</h3>
-              <div className="zen-skill-tags">
-                <span className="zen-skill-tag">Quantitative Trading</span>
-                <span className="zen-skill-tag">Machine Learning</span>
-                <span className="zen-skill-tag">Blockchain</span>
-                <span className="zen-skill-tag">Cybersecurity</span>
-                <span className="zen-skill-tag">SIEM</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
-      <motion.section
-        className="zen-projects"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={sectionItem}
-      >
-        <div className="container">
-          <div className="zen-section-header">
-            <span className="zen-label">PORTFOLIO</span>
-            <h2 className="zen-title">Selected Projects</h2>
-          </div>
-
-          <div className="zen-projects-grid">
-            <article className="zen-project-card">
-              <div className="zen-project-number">01</div>
-              <h3 className="zen-project-title">
-                Quantitative Crypto Arbitrage Bot
-              </h3>
-              <p className="zen-project-desc">
-                High-frequency trading bot with statistical arbitrage models and
-                REST API integrations for CeFi/DeFi exchanges
+              <p>
+                <span className={`d-md block ${signalText(item.signal)}`}>
+                  {item.figure}
+                </span>
+                <span className="annot">{item.figureLabel}</span>
               </p>
-              <div className="zen-tech-stack">
-                <span>Python</span>
-                <span>ML</span>
-                <span>Quant Finance</span>
-              </div>
-              <a href="/projects" className="zen-project-link">
-                View Project →
-              </a>
             </article>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
 
-            <article className="zen-project-card">
-              <div className="zen-project-number">02</div>
-              <h3 className="zen-project-title">AI Lecture Summarizer</h3>
-              <p className="zen-project-desc">
-                NLP-driven summarization with transformer models and semantic
-                search systems
-              </p>
-              <div className="zen-tech-stack">
-                <span>NLP</span>
-                <span>RAG</span>
-                <span>MiniLM</span>
-              </div>
-              <a href="/projects" className="zen-project-link">
-                View Project →
-              </a>
-            </article>
-
-            <article className="zen-project-card">
-              <div className="zen-project-number">03</div>
-              <h3 className="zen-project-title">PoeBot.ai Content Platform</h3>
-              <p className="zen-project-desc">
-                AI-driven content generation tool for automated emails and
-                social media with NLP integration
-              </p>
-              <div className="zen-tech-stack">
-                <span>React</span>
-                <span>Node.js</span>
-                <span>Flutter</span>
-              </div>
-              <a href="/projects" className="zen-project-link">
-                View Project →
-              </a>
-            </article>
-          </div>
-        </div>
-      </motion.section>
-
-      <footer className="zen-footer">
-        <div className="container">
-          <div className="zen-footer-content">
-            <div className="zen-footer-left">
-              <div className="zen-footer-logo">Dhruv Menon</div>
-              <p className="zen-footer-tagline">
-                Computer Science &amp; Finance Engineer
-              </p>
-            </div>
-
-            <div className="zen-footer-links">
-              <a href="/">Home</a>
-              <a href="/about">About</a>
-              <a href="/projects">Projects</a>
-              <a href="/contact">Contact</a>
-            </div>
-
-            <div className="zen-footer-social">
-              <a
-                href="https://github.com/KaikenK"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-              >
-                <i className="fab fa-github"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/dhruv-menon-/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-              >
-                <i className="fab fa-linkedin"></i>
-              </a>
-              <a href="mailto:dhruvmenon2005@gmail.com" aria-label="Email">
-                <i className="fas fa-envelope"></i>
-              </a>
-            </div>
-          </div>
-
-          <div className="zen-footer-bottom">
-            <p>© 2025 Dhruv Menon · Bangalore, India</p>
-          </div>
-        </div>
-      </footer>
-
-      <div id="resumeModal" className="resume-modal">
-        <div className="resume-modal-content">
-          <button className="resume-modal-close" id="closeResumeBtn">
-            <i className="fas fa-times"></i>
-          </button>
-          <div className="resume-modal-header">
-            <h2>Resume</h2>
-            <a
-              href="/assets/resume.pdf"
-              id="downloadResumeBtn"
-              className="zen-btn zen-btn-primary"
-              download="Dhruv_Menon_Resume.pdf"
+function Closing() {
+  return (
+    <section className="shell py-28">
+      <Reveal>
+        <div className="border border-seam/70 bg-haze/40 p-8 md:p-14">
+          <p className="annot text-edge">Next</p>
+          <p className="d-lg mt-5 max-w-3xl text-chalk">
+            If you are building systems where latency is the product, I would like to
+            hear about it.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link
+              href="/contact"
+              className="btn btn-primary"
             >
-              <i className="fas fa-download"></i>
-              <span>Download PDF</span>
+              Start a conversation
+            </Link>
+            <a
+              href={PROFILE.resume}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-edge"
+            >
+              Read the résumé ↗
             </a>
           </div>
-          <div className="resume-viewer">
-            <object
-              id="resumePDF"
-              data="/assets/resume.pdf"
-              type="application/pdf"
-            >
-              <embed src="/assets/resume.pdf" type="application/pdf" />
-            </object>
-          </div>
         </div>
-      </div>
+      </Reveal>
+    </section>
+  );
+}
 
-      <Script src="/js/stats.js" strategy="afterInteractive" />
-      <Script src="/js/resume-modal.js" strategy="afterInteractive" />
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <Tape />
+      <Experience />
+      <Work />
+      <Skills />
+      <Achievements />
+      <Closing />
     </>
   );
 }

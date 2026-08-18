@@ -1,396 +1,284 @@
-"use client";
+import type { Metadata } from "next";
+import Image from "next/image";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { fadeUp } from "../../lib/motion";
+import {
+  Reveal,
+  SectionHead,
+  SignalTag,
+  TickRule,
+} from "@/components/primitives";
+import { signalBorder, signalText } from "@/lib/signal";
+import {
+  ACHIEVEMENTS,
+  EDUCATION,
+  LEGEND,
+  PROFILE,
+  REPOS,
+  ROLES,
+  SKILLS,
+} from "@/lib/content";
 
-export default function AboutPage() {
-  const reduceMotion = Boolean(useReducedMotion());
-  const sectionItem = fadeUp(reduceMotion, 8, 0.7);
+export const metadata: Metadata = {
+  title: "Profile",
+  description:
+    "Dhruv Menon — BTech Computer Science and Engineering at PES University, back-end engineer on low-latency trading infrastructure.",
+};
 
+export default function About() {
   return (
     <>
-      {/* Preloader (structure preserved for existing JS) */}
-      <div id="preloader">
-        <div className="preloader-content">
-          <div className="cyber-loader">
-            <div className="cyber-circle"></div>
-            <div className="cyber-circle"></div>
-            <div className="cyber-circle"></div>
-          </div>
-          <h2 className="neon-text glitch" data-text="LOADING">
-            LOADING
-          </h2>
-          <div className="loading-bar">
-            <div className="loading-progress"></div>
-          </div>
-          <p className="loading-text">Loading profile...</p>
+      <section className="shell pb-16 pt-36">
+        <Reveal>
+          <p className="annot text-signal">Profile</p>
+          <h1 className="d-lg mt-5 max-w-4xl text-chalk">
+            An engineer on the execution side who kept wandering over to the research
+            side.
+          </h1>
+        </Reveal>
+
+        <div className="mt-16 grid gap-12 lg:grid-cols-[22rem_1fr] lg:gap-16">
+          <Reveal>
+            <figure>
+              <Image
+                src="/portrait.webp"
+                alt={`${PROFILE.name}, ${PROFILE.location}`}
+                width={800}
+                height={800}
+                priority
+                sizes="(max-width: 1024px) 60vw, 22rem"
+                className="w-full border border-seam/70"
+              />
+              <figcaption className="annot mt-4">
+                {PROFILE.location} · {EDUCATION.school}
+              </figcaption>
+            </figure>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="space-y-6 text-base leading-relaxed text-dim">
+              <p>
+                I spend most of my time on the unglamorous half of trading systems: the
+                exchange connectors, the order entry path, the market data feeds. At{" "}
+                <span className="text-chalk">GoQuant</span> that meant integrating CeFi
+                and DeFi venues into a live trading stack, writing the backend modules in
+                Python, C++ and Rust, and benchmarking REST and WebSocket interfaces until
+                the numbers held up under production load.
+              </p>
+              <p>
+                The other half of my attention goes somewhere less deterministic. A
+                research stint at{" "}
+                <span className="text-chalk">ISFCR</span> put me on NLP problems, and I
+                have not really left — <span className="text-chalk">Arbex</span>, the
+                forex work I am still doing, exists because I think price data alone is an
+                incomplete picture of a market and wanted to test that properly rather
+                than assert it.
+              </p>
+              <p>
+                Before either of those I sat in a security operations centre at{" "}
+                <span className="text-chalk">Tecplix</span>, watching live threat data and
+                learning what it feels like when a system is telling you something and you
+                have minutes to work out what. That is the same reflex the trading work
+                needs, pointed at a different screen.
+              </p>
+            </div>
+
+            <TickRule className="my-10" />
+
+            <dl className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+              {[
+                { k: "Degree", v: "BTech CSE" },
+                { k: "CGPA", v: EDUCATION.cgpa },
+                { k: "Since", v: EDUCATION.start },
+                { k: "Base", v: "Bangalore" },
+              ].map((f) => (
+                <div key={f.k}>
+                  <dt className="annot">{f.k}</dt>
+                  <dd className="num mt-2 text-xl text-chalk">{f.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
-      </div>
+      </section>
 
-      <nav className="navbar" id="navbar">
-        <div className="nav-container">
-          <a href="/" className="zen-logo">
-            <img
-              src="/assets/images/logo.png"
-              alt="Dhruv Menon Logo"
-              className="zen-logo-img"
-            />
-          </a>
+      {/* The legend, stated in full — the home page introduces it, this page
+          explains why the split is real rather than a graphic device. */}
+      <section className="shell py-24" aria-labelledby="legend-heading">
+        <div id="legend-heading">
+          <SectionHead
+            eyebrow="How this site is organised"
+            title="Two signals, one legend"
+            note="Colour on this site is not decoration. Everything is tagged by which side of the work it belongs to."
+          />
+        </div>
 
-          <ul className="nav-menu" id="navMenu">
-            <li className="nav-item">
-              <a href="/" className="nav-link">
-                Home
-              </a>
-            </li>
-            <li className="nav-item">
-              <a href="/about" className="nav-link active">
-                About
-              </a>
-            </li>
-            <li className="nav-item">
-              <a href="/projects" className="nav-link">
-                Projects
-              </a>
-            </li>
-            <li className="nav-item">
-              <a href="/contact" className="nav-link">
-                Contact
-              </a>
-            </li>
-            <li className="nav-item">
-              <a
-                href="/assets/resume.pdf"
-                className="nav-link"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Resume
-              </a>
-            </li>
-          </ul>
+        <div className="mt-14 grid gap-px bg-seam/50 md:grid-cols-4">
+          {(Object.keys(LEGEND) as Array<keyof typeof LEGEND>).map((key, i) => (
+            <Reveal key={key} delay={i * 0.06} className="bg-void">
+              <div className={`h-full border-l-2 p-6 ${signalBorder(key)}`}>
+                <p className={`d-sm ${signalText(key)}`}>{LEGEND[key].label}</p>
+                <p className="mt-3 text-sm leading-relaxed text-dim">
+                  {LEGEND[key].gloss}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
-          <div className="nav-right">
-            <button
-              className="theme-toggle"
-              id="themeToggle"
-              aria-label="Toggle theme"
+      <section className="shell py-24" aria-labelledby="timeline-heading">
+        <div id="timeline-heading">
+          <SectionHead eyebrow="Timeline" title="Where the time went" />
+        </div>
+
+        <ol className="mt-14 space-y-px">
+          {ROLES.map((role, i) => (
+            <Reveal
+              key={role.company}
+              delay={i * 0.06}
+              as="li"
+              className={`grid gap-6 border-l-2 bg-haze/30 p-6 md:grid-cols-[15rem_1fr] md:p-8 ${signalBorder(
+                role.signal
+              )}`}
             >
-              <i className="fas fa-sun sun-icon"></i>
-              <i className="fas fa-moon moon-icon"></i>
-            </button>
+                <div>
+                  <p className="num text-xs text-faint">
+                    {role.start} — {role.end}
+                  </p>
+                  <p className="annot mt-2">{role.place}</p>
+                  <div className="mt-4">
+                    <SignalTag signal={role.signal} />
+                  </div>
+                </div>
+                <div>
+                  <h3 className="d-sm text-chalk">{role.company}</h3>
+                  <p className={`annot mt-2 ${signalText(role.signal)}`}>{role.title}</p>
+                  <ul className="mt-5 space-y-2.5">
+                    {role.points.map((point) => (
+                      <li
+                        key={point}
+                        className="text-sm leading-relaxed text-dim before:mr-3 before:text-faint before:content-['—']"
+                      >
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+            </Reveal>
+          ))}
 
-            <div className="hamburger" id="hamburger">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-          </div>
+          <Reveal
+            delay={0.2}
+            as="li"
+            className="grid gap-6 border-l-2 border-seam bg-haze/30 p-6 md:grid-cols-[15rem_1fr] md:p-8"
+          >
+              <div>
+                <p className="num text-xs text-faint">
+                  {EDUCATION.start} — {EDUCATION.end}
+                </p>
+                <p className="annot mt-2">
+                  {EDUCATION.city}, India
+                </p>
+              </div>
+              <div>
+                <h3 className="d-sm text-chalk">{EDUCATION.school}</h3>
+                <p className="annot mt-2 text-dim">{EDUCATION.degree}</p>
+                <p className="num mt-5 text-xl text-chalk">
+                  {EDUCATION.cgpa}
+                  <span className="annot ml-2">CGPA</span>
+                </p>
+              </div>
+          </Reveal>
+        </ol>
+      </section>
+
+      <section className="shell py-24" aria-labelledby="skills-heading">
+        <div id="skills-heading">
+          <SectionHead eyebrow="Toolkit" title="Everything, sorted" />
         </div>
-      </nav>
 
-      <motion.section
-        className="zen-page-header"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.6 }}
-        variants={sectionItem}
-      >
-        {/* Subtle in-view fade for editorial header */}
-        <div className="container">
-          <div className="zen-header-content">
-            <span className="zen-label">ABOUT ME</span>
-            <h1 className="zen-page-title">Building the Future of Finance</h1>
-            <p className="zen-page-subtitle">
-              Quantitative finance aspirant leveraging machine learning and
-              backend engineering for intelligent trading systems
-            </p>
-          </div>
+        <div className="mt-14 grid gap-px bg-seam/50 sm:grid-cols-2 lg:grid-cols-3">
+          {SKILLS.map((group, i) => (
+            <Reveal key={group.title} delay={i * 0.05} className="bg-void">
+              <div className="h-full p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className={`annot ${signalText(group.signal)}`}>{group.title}</h3>
+                  <SignalTag signal={group.signal} />
+                </div>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="border border-seam/70 px-2.5 py-1.5 text-xs text-dim"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
         </div>
-      </motion.section>
+      </section>
 
-      <motion.section
-        className="zen-about-section"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={sectionItem}
-      >
-        <div className="container">
-          <div className="zen-about-grid">
-            <div className="zen-about-image">
-              <div className="zen-profile-photo">
-                <img src="/assets/images/profile.jpeg" alt="Dhruv Menon" />
-                <div className="zen-photo-border"></div>
-              </div>
-            </div>
-
-            <div className="zen-about-content">
-              <h2 className="zen-section-title">Who I Am</h2>
-              <div className="zen-about-text">
-                <p>
-                  I&apos;m a <strong>Computer Science and Finance Engineering student</strong> at
-                  PES University, Bangalore, with a passion for quantitative
-                  finance and algorithmic trading. My journey combines rigorous
-                  academic excellence (CGPA: 8.87) with hands-on experience in
-                  building high-performance trading systems.
-                </p>
-                <p>
-                  As a <strong>quantitative finance aspirant</strong>, I&apos;m deeply focused on
-                  developing mathematical models and statistical algorithms that
-                  drive alpha generation in financial markets. My work bridges
-                  the gap between theoretical finance and practical
-                  implementation through robust backend systems.
-                </p>
-                <p>
-                  I specialize in <strong>backend engineering</strong> for financial applications,
-                  with expertise in building low-latency trading infrastructure,
-                  real-time market data systems, and scalable API architectures.
-                  Currently interning at <strong>GoQuant</strong>, I work on backend trading
-                  systems achieving low latency times with multi-threaded data
-                  streaming.
-                </p>
-                <p>
-                  My strong inclination towards <strong>machine learning</strong> drives my
-                  approach to quantitative finance. I leverage ML for price
-                  prediction, pattern recognition, volatility forecasting, and
-                  portfolio optimization. I&apos;ve built NLP systems using
-                  transformer models (LLaMA 3.1), implemented RAG architectures
-                  with vector embeddings, and developed deep learning models for
-                  time-series analysis.
-                </p>
-                <p>
-                  With <strong>former cybersecurity experience</strong> at Tecplir and ISFCR
-                  Research Lab, I bring a unique perspective on secure system
-                  design. My background in intrusion detection systems, SIEM
-                  integration, and security operations informs my approach to
-                  building resilient financial infrastructure that prioritizes
-                  data integrity and system security.
-                </p>
-              </div>
-            </div>
-          </div>
+      <section className="shell py-24" aria-labelledby="awards-heading">
+        <div id="awards-heading">
+          <SectionHead eyebrow="On the record" title="Results" />
         </div>
-      </motion.section>
 
-      <motion.section
-        className="zen-expertise-section"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={sectionItem}
-      >
-        <div className="container">
-          <div className="zen-section-header">
-            <span className="zen-label">EXPERTISE</span>
-            <h2 className="zen-title">What I Do</h2>
-          </div>
-
-          <div className="zen-expertise-grid">
-            <div className="zen-expertise-card">
-              <div className="zen-expertise-icon">
-                <i className="fas fa-chart-line"></i>
-              </div>
-              <h3>Quantitative Finance</h3>
-              <p>
-                Developing statistical arbitrage models, implementing
-                algorithmic trading strategies, and building quantitative
-                systems for alpha generation. Focus on mean reversion, momentum
-                strategies, and portfolio optimization using advanced
-                mathematical frameworks.
-              </p>
-            </div>
-
-            <div className="zen-expertise-card">
-              <div className="zen-expertise-icon">
-                <i className="fas fa-server"></i>
-              </div>
-              <h3>Backend Engineering</h3>
-              <p>
-                Building high-performance trading infrastructure with Python,
-                FastAPI, C++, and Rust. Expertise in low-latency systems,
-                WebSocket implementations, REST APIs, and multi-threaded data
-                streaming for real-time market data processing.
-              </p>
-            </div>
-
-            <div className="zen-expertise-card">
-              <div className="zen-expertise-icon">
-                <i className="fas fa-brain"></i>
-              </div>
-              <h3>Machine Learning</h3>
-              <p>
-                Applying deep learning and NLP to financial problems. Experience
-                with transformer models, time-series forecasting, sentiment
-                analysis, and reinforcement learning for trading strategies.
-                Proficient in PyTorch, TensorFlow, and vector database systems.
-              </p>
-            </div>
-
-            <div className="zen-expertise-card">
-              <div className="zen-expertise-icon">
-                <i className="fas fa-shield-alt"></i>
-              </div>
-              <h3>Secure Systems</h3>
-              <p>
-                Former cybersecurity experience in intrusion detection, SIEM
-                integration, and security operations. Apply security-first
-                principles to financial system design, ensuring data integrity,
-                threat mitigation, and secure API architectures.
-              </p>
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
-      <motion.section
-        className="zen-journey-section"
-        style={{ marginTop: "8rem" }}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={sectionItem}
-      >
-        <div className="container">
-          <div className="zen-section-header">
-            <span className="zen-label">JOURNEY</span>
-            <h2 className="zen-title">Professional Path</h2>
-          </div>
-
-          <div className="zen-journey-content">
-            <div className="zen-journey-item">
-              <div className="zen-journey-year">2025 - Present</div>
-              <div className="zen-journey-details">
-                <h3>Backend Engineer Intern</h3>
-                <p className="zen-journey-company">GoQuant</p>
+        <div className="mt-14 grid gap-px bg-seam/50 md:grid-cols-2">
+          {ACHIEVEMENTS.map((item, i) => (
+            <Reveal key={item.title} delay={i * 0.08} className="bg-void">
+              <article className="flex h-full flex-col justify-between gap-8 p-8">
+                <div>
+                  <h3 className="d-sm text-chalk">{item.title}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-dim">{item.detail}</p>
+                </div>
                 <p>
-                  Building scalable trading infrastructure and algorithmic
-                  systems. Developing low-latency backends for CeFi and DeFi
-                  exchanges with sub-500ms latency. Working with FastAPI, C++,
-                  and Rust to create robust order entry and market data systems.
+                  <span className={`d-md block ${signalText(item.signal)}`}>
+                    {item.figure}
+                  </span>
+                  <span className="annot">{item.figureLabel}</span>
                 </p>
-              </div>
-            </div>
-
-            <div className="zen-journey-item">
-              <div className="zen-journey-year">2025</div>
-              <div className="zen-journey-details">
-                <h3>Research Intern</h3>
-                <p className="zen-journey-company">ISFCR Research Lab</p>
-                <p>
-                  Conducted research in AI applications for cybersecurity,
-                  focusing on intrusion detection systems and machine
-                  learning-based threat analysis. Published work in advanced
-                  cybersecurity methodologies and NLP-based security automation.
-                </p>
-              </div>
-            </div>
-
-            <div className="zen-journey-item">
-              <div className="zen-journey-year">2024</div>
-              <div className="zen-journey-details">
-                <h3>Security Operations Intern</h3>
-                <p className="zen-journey-company">Tecplir</p>
-                <p>
-                  Gained hands-on experience with Google Chronicle SIEM, security
-                  monitoring, and threat analysis in SOC environment. Developed
-                  risk mitigation strategies and real-time threat response
-                  protocols.
-                </p>
-              </div>
-            </div>
-
-            <div className="zen-journey-item">
-              <div className="zen-journey-year">2023 - Present</div>
-              <div className="zen-journey-details">
-                <h3>BTech, Computer Science &amp; Finance Engineering</h3>
-                <p className="zen-journey-company">PES University, Bangalore</p>
-                <p>
-                  CGPA: 8.87 | Focus on quantitative finance, algorithmic
-                  trading, machine learning, and financial modeling. Active in
-                  competitive programming and quantitative research.
-                </p>
-              </div>
-            </div>
-          </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
-      </motion.section>
+      </section>
 
-      <motion.section
-        className="zen-cta"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={sectionItem}
-      >
-        <div className="container">
-          <div className="zen-cta-content">
-            <h2 className="zen-cta-title">Let&apos;s Build Something Together</h2>
-            <p className="zen-cta-text">
-              Open to opportunities in quantitative finance, machine learning,
-              and algorithmic trading systems
-            </p>
-            <div className="zen-cta-buttons">
-              <a
-                href="mailto:dhruvmenon2005@gmail.com"
-                className="zen-btn zen-btn-primary"
-                aria-label="Get in touch"
-              >
-                Get In Touch
-              </a>
-              <a href="/projects" className="zen-btn zen-btn-secondary">
-                View Projects
-              </a>
-            </div>
-          </div>
+      <section className="shell py-24" aria-labelledby="repos-heading">
+        <div id="repos-heading">
+          <SectionHead
+            eyebrow="Public code"
+            title="Open on GitHub"
+            note="Not everything here is on the résumé. It is all readable."
+          />
         </div>
-      </motion.section>
 
-      <footer className="zen-footer">
-        <div className="container">
-          <div className="zen-footer-content">
-            <div className="zen-footer-left">
-              <div className="zen-footer-logo">Dhruv Menon</div>
-              <p className="zen-footer-tagline">
-                Computer Science &amp; Finance Engineer
-              </p>
-            </div>
-
-            <div className="zen-footer-links">
-              <a href="/">Home</a>
-              <a href="/about">About</a>
-              <a href="/projects">Projects</a>
-              <a href="/contact">Contact</a>
-            </div>
-
-            <div className="zen-footer-social">
-              <a
-                href="https://github.com/KaikenK"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-              >
-                <i className="fab fa-github"></i>
-              </a>
-              <a
-                href="https://linkedin.com/in/dhruvmenon2005"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-              >
-                <i className="fab fa-linkedin"></i>
-              </a>
-              <a href="mailto:dhruvmenon2005@gmail.com" aria-label="Email">
-                <i className="fas fa-envelope"></i>
-              </a>
-            </div>
-          </div>
-
-          <div className="zen-footer-bottom">
-            <p>© 2025 Dhruv Menon · Bangalore, India</p>
-          </div>
-        </div>
-      </footer>
+        <ul className="mt-14 divide-y divide-seam/60 border-y border-seam/60">
+          {REPOS.map((repo, i) => (
+            <Reveal key={repo.name} delay={i * 0.04} as="li">
+                <a
+                  href={`${PROFILE.github}/${repo.name}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex flex-wrap items-baseline gap-x-6 gap-y-1 py-5 transition-colors hover:bg-haze/40"
+                >
+                  <span className="d-sm text-chalk transition-colors group-hover:text-signal">
+                    {repo.name}
+                  </span>
+                  <span className="annot">{repo.lang}</span>
+                  {repo.note ? (
+                    <span className="text-sm text-dim">{repo.note}</span>
+                  ) : null}
+                  <span className="annot ml-auto text-faint transition-colors group-hover:text-edge">
+                    ↗
+                  </span>
+                </a>
+            </Reveal>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }
