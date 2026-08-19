@@ -1,30 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Bricolage_Grotesque, Instrument_Sans, Spline_Sans_Mono } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { PROFILE } from "@/lib/content";
 import "./globals.css";
 
-/* Display face carries a width axis, which the headline styles drive directly —
-   see .d-xl / .d-lg in globals.css. */
-const bricolage = Bricolage_Grotesque({
+/* One family for display and body, at a single weight. The width axis carries
+   the personality that a weight axis normally would. */
+/* No `weight` here on purpose: next/font rejects `axes` alongside an explicit
+   weight list, and the width axis is the whole point of this choice. */
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-bricolage",
-  axes: ["opsz", "wdth"],
+  variable: "--font-archivo",
+  axes: ["wdth"],
   display: "swap",
 });
 
-const instrument = Instrument_Sans({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-const splineMono = Spline_Sans_Mono({
-  subsets: ["latin"],
-  variable: "--font-spline-mono",
+  variable: "--font-plex-mono",
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -41,7 +38,7 @@ export const metadata: Metadata = {
     "back-end engineer",
     "market data",
     "order entry",
-    "quantitative research",
+    "exchange connectivity",
     "C++",
     "Rust",
     "FastAPI",
@@ -65,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#16091f",
+  themeColor: "#141416",
   colorScheme: "dark",
 };
 
@@ -75,19 +72,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${bricolage.variable} ${instrument.variable} ${splineMono.variable}`}
+      className={`dark ${archivo.variable} ${plexMono.variable}`}
     >
       <head>
-        {/* Reveal animations start hidden and are brought in by script. With no
-            script, show everything. */}
+        {/* Reveals start hidden and are brought in by script. With no script,
+            show everything. */}
         <noscript>
           <style>{`[data-reveal]{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
       </head>
-      <body className="grain">
+      <body className="crt">
         <a
           href="#main"
-          className="annot sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-edge focus:bg-void focus:px-4 focus:py-3 focus:text-edge"
+          className="mono sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-blaze focus:bg-ink focus:px-4 focus:py-3 focus:text-blaze"
         >
           Skip to content
         </a>
