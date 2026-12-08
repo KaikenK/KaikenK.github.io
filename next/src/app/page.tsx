@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { SentimentField } from "@/components/sentiment-field";
 import { DeskReadout } from "@/components/desk-readout";
 import {
@@ -9,6 +11,7 @@ import {
   RowLink,
   SectionMark,
 } from "@/components/desk";
+import { Ticker } from "@/components/motion";
 import { Badge } from "@/components/ui/badge";
 import {
   ACHIEVEMENTS,
@@ -17,6 +20,7 @@ import {
   PROJECTS,
   ROLES,
   SKILLS,
+  STATUS_LABEL,
 } from "@/lib/content";
 
 /* ------------------------------------------------------------------ hero -- */
@@ -26,30 +30,35 @@ function Hero() {
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-14">
       {/* The field is demoted to atmosphere here — it is the subject's own
           instrument, not the hero's headline. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      <div aria-hidden className="boot-fade pointer-events-none absolute inset-0 -z-10">
         <SentimentField className="size-full opacity-40" intensity={0.55} />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_0%,var(--color-ink)_72%)]" />
       </div>
 
       {/* Clipped headline marquee. Deliberately cut by the viewport edge so the
           line reads as a continuing feed rather than a centred title. */}
-      <Marquee
-        items={["Order entry", "Market data", "Exchange connectivity", "Arbitrage"]}
-        className="dsp-xl -mt-2 shrink-0 text-chalk"
-      />
+      <div className="boot shrink-0" style={{ "--d": "90ms", "--rise": "18px" } as CSSProperties}>
+        <Marquee
+          items={["Order entry", "Market data", "Exchange connectivity", "Arbitrage"]}
+          className="dsp-xl -mt-2 text-chalk"
+        />
+      </div>
 
-      <div className="relative flex flex-1 items-center justify-center py-10">
+      <div className="boot-lead relative flex flex-1 items-center justify-center py-10">
         <ChromeMark className="size-40 sm:size-56 lg:size-72" />
       </div>
 
       <div className="shell grid shrink-0 grid-cols-1 items-end gap-8 pb-10 md:grid-cols-[auto_1fr]">
-        <div>
+        <div className="boot" style={{ "--d": "210ms", "--rise": "8px" } as CSSProperties}>
           <Bezel className="w-52" caption="Scroll to open the desk">
             <DeskReadout />
           </Bezel>
         </div>
 
-        <div className="md:justify-self-end md:text-right">
+        <div
+          className="boot md:justify-self-end md:text-right"
+          style={{ "--d": "160ms", "--rise": "10px" } as CSSProperties}
+        >
           <p className="mono-md max-w-xl uppercase leading-relaxed">
             V.03
             <DashRule />
@@ -85,11 +94,11 @@ function Intro() {
           </p>
 
           <p className="lede mt-8 max-w-3xl">
-            The other half of my attention goes somewhere less deterministic.{" "}
+            The rest of my time goes into systems I build and run myself.{" "}
             <span className="ghost">
-              Arbex, the forex research I am still doing, exists because I think
-              price data alone is an incomplete picture of a market — and I wanted
-              to test that properly rather than assert it.
+              Komplete is a retrieval engine that has to say how sure it is.
+              Blokdle is a live game I run end to end, payments included. Arbex
+              tests whether price data alone is an incomplete picture of a market.
             </span>
           </p>
 
@@ -190,7 +199,7 @@ function Systems() {
             >
               <div>
                 <p className="mono">
-                  Nº{String(i + 1).padStart(3, "0")} / {project.status === "ongoing" ? "Ongoing" : "Shipped"}
+                  Nº{String(i + 1).padStart(3, "0")} / {STATUS_LABEL[project.status]}
                 </p>
                 <p className="mono mt-2">
                   {project.start} — {project.end}
@@ -208,7 +217,7 @@ function Systems() {
                     rel="noreferrer"
                     className="mono mt-8 inline-flex items-center gap-2 py-2 text-chalk underline decoration-1 underline-offset-8 hover:text-blaze"
                   >
-                    Read the source <span aria-hidden>↗</span>
+                    {project.hrefLabel ?? "Read the source"} <span aria-hidden>↗</span>
                   </a>
                 ) : null}
               </div>
@@ -216,7 +225,9 @@ function Systems() {
               <dl className="flex flex-col gap-5">
                 {project.metrics.map((metric) => (
                   <div key={metric.label}>
-                    <dd className="num text-3xl">{metric.value}</dd>
+                    <dd className="num text-3xl">
+                      <Ticker value={metric.value} />
+                    </dd>
                     <dt className="mono mt-1">{metric.label}</dt>
                   </div>
                 ))}

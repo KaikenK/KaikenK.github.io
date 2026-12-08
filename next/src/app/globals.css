@@ -44,6 +44,8 @@
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   --ease-desk: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Strong ease-out for entrances: fast start, long settle. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @layer base {
@@ -313,6 +315,49 @@
     width: 100%;
   }
 
+  /* Terminal output inside a bezel. Phosphor-green on near-black: the one
+     place the "live" colour carries text, because this is literally what a
+     live system printed. Scrolls sideways on narrow screens rather than
+     wrapping, since column alignment is the information. */
+  .readout {
+    margin: 0;
+    padding: 1.25rem 1.4rem;
+    background: #08080a;
+    color: var(--color-live);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    white-space: pre;
+    overflow-x: auto;
+    tab-size: 2;
+  }
+
+  .readout-line {
+    display: block;
+    min-height: 1lh;
+  }
+
+  .readout-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.05em;
+    margin-top: 0.15em;
+    background: currentColor;
+    opacity: 0;
+  }
+
+  @media (max-width: 640px) {
+    .readout {
+      padding: 1rem;
+      font-size: 0.75rem;
+    }
+  }
+
+  .repo-row:hover .rowlink-arrow,
+  .repo-row:focus-visible .rowlink-arrow {
+    transform: translate(0.25rem, -0.25rem);
+  }
+
   /* Liquid metal. Banded light/dark stops read as a reflective surface; the
      animation slides the band rather than moving the element, so nothing
      reflows. */
@@ -353,6 +398,119 @@
 
   .marquee-rev {
     animation-direction: reverse;
+  }
+}
+
+/* ==========================================================================
+   MOTION
+   Three moments, all once per visit:
+     1. The hero boots: mark first, then headline, thesis and readout.
+     2. A terminal readout prints line by line when it scrolls in.
+     3. A measured figure ticks onto the board.
+   Everything else on the site holds still on purpose. Reduced motion is
+   handled by the global rule in @layer base, which collapses all of these to
+   their end state.
+   ========================================================================== */
+
+.boot {
+  animation: boot-rise 640ms var(--ease-out) var(--d, 0ms) both;
+}
+
+.boot-lead {
+  animation: boot-lead 900ms var(--ease-out) var(--d, 0ms) both;
+}
+
+.boot-fade {
+  animation: boot-fade 1400ms ease-out var(--d, 0ms) both;
+}
+
+@keyframes boot-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--rise, 12px), 0);
+  }
+}
+
+@keyframes boot-lead {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(6px);
+  }
+}
+
+@keyframes boot-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Readout: hidden only once JS has armed it, typed in steps once live. */
+.readout[data-motion="armed"] .readout-line {
+  clip-path: inset(0 100% 0 0);
+}
+
+.readout[data-motion="live"] .readout-line {
+  animation: readout-print 240ms steps(12, end) var(--d, 0ms) both;
+}
+
+.readout[data-motion="live"] .readout-cursor {
+  animation: readout-blink 1.06s steps(1, end) var(--d, 0ms) 4 both;
+}
+
+@keyframes readout-print {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes readout-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Ticker: each glyph rises out of its own clipped cell. */
+.ticker {
+  display: inline-flex;
+  white-space: pre;
+}
+
+.ticker-cell {
+  display: inline-block;
+  overflow: hidden;
+  /* Room for descenders so the clip does not shave glyphs. */
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+
+.ticker-glyph {
+  display: inline-block;
+}
+
+.ticker[data-motion="armed"] .ticker-glyph {
+  transform: translate3d(0, 110%, 0);
+}
+
+.ticker[data-motion="live"] .ticker-glyph {
+  animation: ticker-in 560ms var(--ease-out) var(--d, 0ms) both;
+}
+
+@keyframes ticker-in {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+  to {
+    transform: none;
   }
 }
 
