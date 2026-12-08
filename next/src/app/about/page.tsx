@@ -211,7 +211,7 @@ export default function About() {
                   key={repo.name}
                   href={`${PROFILE.github}/${repo.name}`}
                   label={repo.name}
-                  meta={repo.note || repo.lang}
+                  meta={repo.lang}
                   external
                 />
               ))}

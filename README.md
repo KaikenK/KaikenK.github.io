@@ -1,78 +1,72 @@
-# Dhruv Menon - Portfolio
+# Dhruv Menon — Portfolio
 
-[![Status](https://img.shields.io/badge/Status-Live-brightgreen)](https://kaikenk.github.io) 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](#) 
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](#) 
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](#)
+**Live:** [kaikenk.github.io](https://kaikenk.github.io) · **Résumé:** [Dhruv_Menon_Resume.pdf](https://kaikenk.github.io/Dhruv_Menon_Resume.pdf)
 
-> A minimalist portfolio showcasing expertise in quantitative trading, blockchain development, and cybersecurity.
+Back-end engineer working on low-latency trading infrastructure. BTech Computer
+Science and Engineering at PES University, Bangalore (CGPA 8.84, graduating
+July 2027).
 
-## � About
+## Projects
 
-Welcome to my digital space. I'm **Dhruv Menon**, a Computer Science and Finance Engineering student at **PES University, Bangalore** (CGPA: 8.87). I build high-performance systems at the intersection of finance, security, and artificial intelligence.
+Ranked by what they show.
 
-This portfolio is designed with **Zen minimalism** in mind—clean lines, purposeful spacing, and a focus on substance over style. The aesthetic draws inspiration from Japanese design principles, embracing simplicity and balance.
+1. **[Komplete](https://github.com/KaikenK/Komplete)** — Rust · SQLite · MCP.
+   A local-first file retrieval engine that finds documents by description
+   rather than filename, reporting calibrated confidence and the evidence
+   behind each ranking. Cut memory 8.7× (311 MB to 36 MB) and search latency
+   10× (310 ms to 31 ms) across 5,039 documents. Content-hash incremental
+   indexing makes warm scans take 74 ms. Exposed as an MCP server; 93 unit
+   tests plus a ground-truth retrieval suite in CI on Linux, macOS and Windows.
+2. **[Blokdle](https://blokdle.com)** — a live daily puzzle game, built and
+   operated end to end: frontend, Postgres, serverless functions, payments,
+   ads and analytics. Enumerated all 72,983 board layouts offline and kept the
+   2,312 with exactly one solution, taking a 3.9 s solve off the request path.
+   Signature-verified payment webhooks, row-level security and a CSP.
+3. **[Arbex](https://github.com/KaikenK/Forex-Arbitrage)** — sentiment-aware
+   forex arbitrage research. Data ingestion, feature engineering and signal
+   generation over market and sentiment data, evaluated through systematic
+   backtesting. Python, FastAPI, WebSockets, MetaTrader 5.
 
-## 💼 Professional Experience
+### Also on GitHub
 
-### GoQuant | Back-End Engineer Intern
-*May 2024 - Present*
-- Building scalable trading infrastructure and algorithmic systems
-- Working with modern tech stacks for high-frequency operations
+- **[webhook-ingest](https://github.com/KaikenK/webhook-ingest)** — Go. Made
+  at-least-once webhook ingestion idempotent across Postgres and Redis, and
+  fixed duplicate records, drifting counts and a data race.
+- **[docksmith](https://github.com/KaikenK/docksmith)** — Go, team project.
+  A Docker-like build and container runtime from Linux namespaces and chroot.
+- **[SpotifyDashboard](https://github.com/KaikenK/SpotifyDashboard)** — Spring
+  Boot and React, with stateless JWT auth and role-based routing.
+- **[PitchPal](https://github.com/KaikenK/PitchPal)** — Express, React and
+  MySQL, with stored procedures and triggers.
 
-### ISFCR Research Lab | Research Intern  
-*September 2024 - January 2025*
-- Conducting research in intrusion detection systems
-- Published work in advanced cybersecurity methodologies
+## Experience
 
-### Tecplir | Security Operations Intern
-*May 2024 - July 2024*
-- Hands-on experience with Google Chronicle SIEM
-- Security monitoring and threat analysis
+- **GoQuant** — Back-End Engineer Intern, Aug 2025 – Mar 2026. CeFi and DeFi
+  exchange integration, order entry and market data, in Python (FastAPI), C++
+  and Rust.
+- **ISFCR Research Lab, PES University** — Research Intern, Jun – Jul 2025.
+  NLP-based automation for cybersecurity; an AI lecture summarizer.
+- **Tecplix** — Security Operations Intern, Jul – Aug 2024. SOC threat
+  analysis, SIEM (Google Chronicle), malware analysis.
 
-## 🚀 Featured Projects
+**IMC Prosperity 4:** 1,786th of 12,600+ teams (top 15%). **CNR Scholarship:**
+top 25%, PES University.
 
-### [Quantitative Cryptocurrency Arbitrage Bot](https://github.com/KaikenK/Arbitrage-bot)
-A high-frequency trading system leveraging statistical arbitrage models across multiple cryptocurrency exchanges. Built for speed and reliability with **Python**, **FastAPI**, **C++**, and **Rust**.
+## The site
 
-### AI-Powered Lecture Summarizer
-End-to-end NLP pipeline for automatic lecture summarization. Uses **Whisper ASR** for transcription, **LLaMA 3.1** for summarization, and **ChromaDB** with **MiniLM** embeddings for semantic search.
+Next.js 16 (App Router, static export), Tailwind CSS 4, deployed to GitHub
+Pages by `.github/workflows/pages.yml` on every push to `main`. All content
+lives in [`next/src/lib/content.ts`](next/src/lib/content.ts).
 
-### PoeBot.ai
-AI-driven content generation platform. Full-stack development with **React**, **Node.js**, and **Flutter** for cross-platform deployment.
-
-### Trading Infrastructure (GoQuant)
-Production-grade trading systems handling real-time market data and order execution with sub-millisecond latency requirements.
-
-### Intrusion Detection System Research
-Novel approaches to network security using machine learning. Research conducted at **ISFCR** focusing on zero-day attack detection.
-
-## 🛠️ Tech Stack
-
-**Languages:** Python, JavaScript, C++, Rust, SQL  
-**Frameworks:** FastAPI, React, Node.js, Flutter  
-**Tools:** ChromaDB, Google Chronicle, SIEM, Git  
-**Domains:** Quantitative Trading, Machine Learning, Cybersecurity, Blockchain
-
-## 📫 Get In Touch
-
-- **Email:** [dhruvmenon2005@gmail.com](mailto:dhruvmenon2005@gmail.com)
-- **Phone:** +91 8660856770
-- **LinkedIn:** [linkedin.com/in/dhruvmenon2005](https://linkedin.com/in/dhruvmenon2005)
-- **GitHub:** [github.com/KaikenK](https://github.com/KaikenK)
-- **Location:** Bangalore, India
-
-## 🎨 Design Philosophy
-
-This portfolio embodies:
-- **Minimalism** - Every element serves a purpose
-- **Clarity** - Clean typography and spacious layouts
-- **Balance** - Harmonious use of black, white, and red accents
-- **Performance** - Pure vanilla JavaScript, no heavy frameworks
-
-Built with **HTML5**, **CSS3**, and **JavaScript**. Optimized for all devices and screen sizes.
-
----
-
-**© 2025 Dhruv Menon** · Computer Science & Finance Engineer
+```bash
+cd next
+npm ci
+npm run dev    # http://localhost:3000
+npm run build  # static site in next/out
 ```
+
+## Contact
+
+[dhruvmenon2005@gmail.com](mailto:dhruvmenon2005@gmail.com) ·
+[LinkedIn](https://www.linkedin.com/in/dhruv-menon-/) ·
+[GitHub](https://github.com/KaikenK)

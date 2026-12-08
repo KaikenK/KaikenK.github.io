@@ -10,11 +10,11 @@ import { useEffect, useState } from "react";
  * cycling highlight is the only thing that moves.
  */
 const LINES = [
+  { sys: "KOMPLETE", label: "Search", value: "31ms" },
+  { sys: "KOMPLETE", label: "Memory cut", value: "8.7x" },
+  { sys: "BLOKDLE", label: "Unique boards", value: "2312" },
   { sys: "ARBEX", label: "MT5 tick stream", value: "LIVE" },
-  { sys: "CRYPTO-ARB", label: "Analysis time", value: "<0.5s" },
-  { sys: "SUMMARIZER", label: "Semantic similarity", value: "0.89" },
-  { sys: "SUMMARIZER", label: "Topic coverage", value: "0.78" },
-  { sys: "IMC-PROSP4", label: "Global rank", value: "1786/12600" },
+  { sys: "IMC", label: "Rank", value: "1786/12600" },
   { sys: "PES", label: "CGPA", value: "8.84" },
 ];
 

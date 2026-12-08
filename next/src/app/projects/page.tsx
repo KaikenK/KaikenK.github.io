@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 
-import { Marquee, Reveal, RowLink, SectionMark } from "@/components/desk";
+import { Bezel, Marquee, Reveal, RowLink, SectionMark } from "@/components/desk";
+import { Readout, Ticker } from "@/components/motion";
 import { Badge } from "@/components/ui/badge";
-import { PROFILE, PROJECTS, REPOS } from "@/lib/content";
+import { PROFILE, PROJECTS, REPOS, STATUS_LABEL } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Arbex, a cross-exchange crypto arbitrage system, and an AI lecture summarizer — what each one does and what it measured.",
+    "Komplete, a Rust retrieval engine that reports how sure it is; Blokdle, a live daily puzzle game; Arbex, sentiment-aware forex arbitrage research. Plus public Go, Java and JavaScript work.",
 };
 
 export default function Projects() {
@@ -20,14 +21,15 @@ export default function Projects() {
           <span className="ghost">answer a question with a number.</span>
         </h1>
         <p className="lede mt-10 max-w-2xl text-dim">
-          Two of these trade, one of them reads. All three came down to the same
-          problem: get data in, decide something useful about it, and be able to
-          prove the decision was good.
+          One finds files, one runs a game with real money moving through it,
+          one reads markets. Each came down to the same problem: get data in,
+          decide something useful about it, and be able to prove the decision
+          was good.
         </p>
       </section>
 
       <Marquee
-        items={["Arbex", "Crypto arbitrage", "Lecture summarizer"]}
+        items={PROJECTS.map((p) => p.name)}
         className="dsp-lg border-y border-seam py-3 text-dim"
       />
 
@@ -40,18 +42,26 @@ export default function Projects() {
             <li key={project.name} className={deep ? "on-deep bg-deep" : ""}>
               <Reveal className="shell grid gap-10 py-24 lg:grid-cols-[16rem_1fr_16rem] lg:py-32">
                 <div>
-                  <SectionMark n={i + 1} label={project.status === "ongoing" ? "Ongoing" : "Shipped"} />
+                  <SectionMark n={i + 1} label={STATUS_LABEL[project.status]} />
                   <p className="mono mt-3">
                     {project.start} — {project.end}
                   </p>
                 </div>
 
-                <div className="max-w-2xl">
+                <div className="min-w-0 max-w-2xl">
                   <h2 className="dsp-xl">{project.name}</h2>
                   <p className="mono mt-4">{project.tagline}</p>
                   <p className="lede mt-8">{project.blurb}</p>
 
-                  <ul className="mt-10 flex flex-col gap-2">
+                  {/* The signature: what the system actually prints, not a
+                      description of it. */}
+                  {project.readout ? (
+                    <Bezel className="mt-10" caption={project.readout.caption}>
+                      <Readout text={project.readout.text} />
+                    </Bezel>
+                  ) : null}
+
+                  <ul className="mt-10 flex flex-col gap-3">
                     {project.points.map((point) => (
                       <li key={point} className="mono-md">
                         {point}
@@ -71,8 +81,8 @@ export default function Projects() {
                     <div className="mt-10 flex flex-col">
                       <RowLink
                         href={project.href}
-                        label="Read the source"
-                        meta="GitHub"
+                        label={project.hrefLabel ?? "Read the source"}
+                        meta={new URL(project.href).hostname.replace("www.", "")}
                         external
                       />
                     </div>
@@ -83,7 +93,9 @@ export default function Projects() {
                   <p className="mono">Measured</p>
                   {project.metrics.map((metric) => (
                     <div key={metric.label}>
-                      <dd className="num text-4xl">{metric.value}</dd>
+                      <dd className="num text-4xl">
+                        <Ticker value={metric.value} />
+                      </dd>
                       <dt className="mono mt-1">{metric.label}</dt>
                     </div>
                   ))}
@@ -96,23 +108,43 @@ export default function Projects() {
 
       <section className="shell py-24 lg:py-32">
         <div className="grid gap-10 lg:grid-cols-[16rem_1fr]">
-          <SectionMark n={4} label="Also on GitHub" />
+          <SectionMark n={PROJECTS.length + 1} label="Also on GitHub" />
           <div>
             <h2 className="dsp-lg max-w-3xl text-chalk">
-              Smaller things.{" "}
-              <span className="ghost">Side experiments and coursework, all public.</span>
+              Smaller systems.{" "}
+              <span className="ghost">Each one is a single hard problem, all public.</span>
             </h2>
-            <div className="mt-12 flex flex-col">
-              {REPOS.map((repo) => (
-                <RowLink
+            <ul className="mt-12">
+              {REPOS.map((repo, i) => (
+                <Reveal
                   key={repo.name}
-                  href={`${PROFILE.github}/${repo.name}`}
-                  label={repo.name}
-                  meta={repo.note || repo.lang}
-                  external
-                />
+                  as="li"
+                  delay={i * 0.04}
+                  className="border-t border-seam last:border-b"
+                >
+                  <a
+                    href={`${PROFILE.github}/${repo.name}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="repo-row group grid gap-3 py-8 md:grid-cols-[1fr_auto] md:gap-10"
+                  >
+                    <div className="max-w-2xl">
+                      <p className="dsp-md text-chalk transition-colors group-hover:text-blaze">
+                        {repo.name}
+                      </p>
+                      <p className="mono mt-2">{repo.note}</p>
+                      <p className="mono-md mt-4">{repo.detail}</p>
+                    </div>
+                    <span className="mono flex items-start gap-4 md:justify-end">
+                      <span>{repo.lang}</span>
+                      <span aria-hidden className="rowlink-arrow text-xl leading-none text-chalk">
+                        ↗
+                      </span>
+                    </span>
+                  </a>
+                </Reveal>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>

@@ -70,12 +70,21 @@ export function Reveal({
       style={{
         opacity: 0,
         transform: "translateY(14px)",
-        transition: `opacity 0.85s var(--ease-desk) ${delay}s, transform 0.85s var(--ease-desk) ${delay}s`,
+        transition: `opacity 0.6s var(--ease-out) ${wave(delay)}s, transform 0.6s var(--ease-out) ${wave(delay)}s`,
       }}
     >
       {children}
     </Tag>
   );
+}
+
+/**
+ * Callers pass evenly spaced delays (i * 0.05). Square-rooting them makes the
+ * gaps shrink down the list, so a group arrives as a wave rather than on a
+ * metronome, and item 8 never waits 8x as long as item 1.
+ */
+function wave(delay: number) {
+  return delay <= 0 ? 0 : Math.round(Math.sqrt(delay) * 0.32 * 1000) / 1000;
 }
 
 /* ------------------------------------------------------------- marquee --- */
